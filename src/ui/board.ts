@@ -1,10 +1,7 @@
+import { renderPiece } from './pieces.js';
 import type { Color, PieceSymbol, Square } from 'chess.js';
 import type { TrainingSession } from '../state/session.js';
 
-const PIECES: Record<Color, Record<PieceSymbol, string>> = {
-  w: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' },
-  b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' },
-};
 const PIECE_NAMES: Record<PieceSymbol, string> = {
   k: '王',
   q: '后',
@@ -47,9 +44,7 @@ export function renderBoard(session: TrainingSession): string {
       return /* HTML */ `
         <button class="${classes}" data-square="${square}" aria-label="${label}">
           ${fileIndex === 0 ? `<span class="rank">${rank}</span>` : ''}
-          ${piece
-            ? `<span class="piece ${piece.color}">${PIECES[piece.color][piece.type]}</span>`
-            : ''}
+          ${piece ? renderPiece(piece.color, piece.type) : ''}
           ${targets.includes(square) ? '<i class="legal"></i>' : ''}
           ${rankIndex === 7 ? `<span class="file">${file}</span>` : ''}
         </button>

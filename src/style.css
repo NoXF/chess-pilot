@@ -375,18 +375,12 @@ h1 {
   z-index: 3;
 }
 .piece {
-  font-family: 'Arial Unicode MS', 'DejaVu Sans', serif;
-  font-size: 10cqw;
-  line-height: 1;
+  display: block;
+  width: 88%;
+  height: 88%;
   z-index: 1;
-}
-.piece.w {
-  color: #fffdf3;
-  -webkit-text-stroke: 1px #33483e;
-}
-.piece.b {
-  color: #273d33;
-  -webkit-text-stroke: 1px #1e3029;
+  pointer-events: none;
+  user-select: none;
 }
 .file,
 .rank {
