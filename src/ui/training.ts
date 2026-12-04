@@ -1,3 +1,4 @@
+import { mobileSectionStart, mobileSectionEnd } from './mobile-section.js';
 import { renderEngine } from './engine.js';
 import { openings } from '../domain/openings.js';
 import type { TrainingSession } from '../state/session.js';
@@ -121,8 +122,9 @@ export function renderTraining(session: TrainingSession): string {
   const { side, opening, hint, done, trap, reviewItem } = session;
 
   return /* HTML */ `
-    <div class="workspace">
+    <div class="workspace training-workspace">
       <section class="play-area">
+        ${mobileSectionStart(session, 'opening-picker', `开局设置 · ${opening.name}`)}
         <div class="section-heading">
           <div class="tabs">
             <button data-side="w" class="${side === 'w' ? 'chosen' : ''}">
@@ -138,7 +140,7 @@ export function renderTraining(session: TrainingSession): string {
             ${reviewItem ? '错题回顾' : trap ? '陷阱专项' : '选择你的开局'}
           </span>
         </div>
-        ${renderOpeningPicker(session)}
+        ${renderOpeningPicker(session)} ${mobileSectionEnd}
         <div class="board-top">
           <i
             class="side-piece ${side === 'w' ? 'black' : 'white'}"

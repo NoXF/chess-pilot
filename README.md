@@ -1,5 +1,7 @@
 # Chess Pilot
 
+**在线体验：[https://noxf.github.io/chess-pilot/](https://noxf.github.io/chess-pilot/)**
+
 中文个人国际象棋开局训练工具。使用 **TypeScript + Vite + chess.js**，界面为原生 DOM，不依赖 UI 框架。
 
 ## 本地开发
@@ -111,3 +113,5 @@ Stockfish.js 19.0.1 使用 GPLv3；未经修改的引擎资源、许可与精确
 在线地址：https://noxf.github.io/chess-pilot/ 。`main` 的更新会通过 `.github/workflows/pages.yml` 运行测试、构建并部署；GitHub 仓库 Settings → Pages 的 Source 需设为 GitHub Actions。
 
 训练与研究使用浏览器 `localStorage`，没有登录账号或服务端数据库。不同设备、浏览器或浏览器配置文件的数据相互独立；共用同一浏览器配置文件的人会共用数据。数据不会自动跨设备同步，也不会上传到 GitHub 仓库。清理站点数据会删除本地记录，无痕窗口关闭后通常不会保留。localhost 和线上域名的数据不互通；本地研究可先导出 PGN/FEN 备份，线上当前支持 FEN 导入（不会迁移完整训练进度）。
+
+手机竖屏优先显示完整棋盘和紧凑引擎评价；命名存档、FEN 与导出工具折叠在棋盘下方，详细分析可展开。开局训练的开局选择也可展开，桌面仍使用双栏。

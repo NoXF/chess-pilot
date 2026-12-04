@@ -64,7 +64,11 @@ export function bindEvents(
     const data = button.dataset;
     session.persistResearch();
 
-    if (
+    if (data.sectionToggle) {
+      if (session.expandedSections.has(data.sectionToggle))
+        session.expandedSections.delete(data.sectionToggle);
+      else session.expandedSections.add(data.sectionToggle);
+    } else if (
       data.page &&
       ['train', 'traps', 'review', 'stats', 'analysis'].includes(data.page)
     ) {

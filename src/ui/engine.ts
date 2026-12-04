@@ -33,11 +33,11 @@ export function renderEngine(session: TrainingSession): string {
         <span>当前棋盘</span>
         <strong>${formatScore(current.score)}</strong>
       </div>
-      <p>${advantage(current.score)} · 深度 ${current.depth}</p>
+      <p class="engine-advantage">${advantage(current.score)} · 深度 ${current.depth}</p>
       ${hideHints
         ? '<p>记忆模式隐藏推荐；点击“提示”可查看</p>'
         : /* HTML */ `
-            <p>
+            <p class="engine-recommendation">
               当前${session.game.turn() === 'w' ? '白' : '黑'}方推荐：
               <b class="notation">${recommendation(current)}</b>
             </p>
@@ -70,8 +70,19 @@ export function renderEngine(session: TrainingSession): string {
     `;
   }
   return /* HTML */ `
-    <section class="engine-panel" aria-label="Stockfish 分析" aria-live="polite">
+    <section
+      class="engine-panel ${session.expandedSections.has('engine') ? 'expanded' : ''}"
+      aria-label="Stockfish 分析"
+      aria-live="polite"
+    >
       ${header} ${content}
+      <button
+        class="mobile-section-toggle engine-expand"
+        data-section-toggle="engine"
+        aria-expanded="${session.expandedSections.has('engine')}"
+      >
+        ${session.expandedSections.has('engine') ? '收起详细分析' : '展开详细分析'}
+      </button>
       <p class="engine-note">
         正分对白方有利，负分对黑方有利；M 表示强制将杀。每局面搜索约 0.7
         秒，评价为有限深度估计。

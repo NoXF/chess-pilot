@@ -1,3 +1,4 @@
+import { mobileSectionStart, mobileSectionEnd } from './mobile-section.js';
 import { renderReplay } from './replay.js';
 import type { TrainingSession } from '../state/session.js';
 import { lichessUrl } from '../state/research.js';
@@ -64,6 +65,7 @@ export function renderResearch(session: TrainingSession): string {
   return /* HTML */ `
     <div class="workspace research-workspace">
       <section class="play-area">
+        ${mobileSectionStart(session, 'library', '命名与研究存档')}
         <section class="research-library" aria-label="本地研究存档">
           <label for="research-name">研究名称</label>
           <input
@@ -94,22 +96,26 @@ export function renderResearch(session: TrainingSession): string {
               .join('') || '<p>还没有存档，命名后点击“保存为新存档”。</p>'}
           </details>
         </section>
-        <div class="research-actions">
-          <button id="new-research">初始局面</button>
-          <button id="undo-research" ${editor ? 'disabled' : ''}>悔棋</button>
-          <button id="edit-position" ${editor ? 'disabled' : ''}>手动摆棋</button>
+        ${mobileSectionEnd}
+        <div class="research-board">
+          <div class="research-actions">
+            <button id="new-research">初始局面</button>
+            <button id="undo-research" ${editor ? 'disabled' : ''}>悔棋</button>
+            <button id="edit-position" ${editor ? 'disabled' : ''}>手动摆棋</button>
+          </div>
+          ${renderBoard(session)}
+          <div class="board-bottom">
+            <span>${status}</span>
+            <button id="flip">翻转</button>
+          </div>
         </div>
-        ${renderBoard(session)}
-        <div class="board-bottom">
-          <span>${status}</span>
-          <button id="flip">翻转</button>
-        </div>
-        <p>
-          双方自由走棋，无自动对手，不计入开局训练统计。也可从训练局面切换到这里继续探索。
-        </p>
         ${session.researchError
           ? `<p class="research-error" role="alert">${escapeHtml(session.researchError)}</p>`
           : ''}
+        ${mobileSectionStart(session, 'position-tools', 'FEN、导出与 Lichess')}
+        <p>
+          双方自由走棋，无自动对手，不计入开局训练统计。也可从训练局面切换到这里继续探索。
+        </p>
         <label for="fen-input">
           ${editor ? '摆棋草稿 FEN' : '当前局面 FEN（可复制或替换导入）'}
         </label>
@@ -136,9 +142,12 @@ ${escapeHtml(editor?.fen ?? game.fen())}</textarea
               </p>
             `
           : ''}
+        ${mobileSectionEnd}
       </section>
       <aside class="coach">
-        ${editor ? renderEditor(session) : renderEngine(session)}
+        ${editor
+          ? `<section class="research-editor">${renderEditor(session)}</section>`
+          : renderEngine(session)}
         ${!editor ? renderReplay(session) : ''}
       </aside>
     </div>

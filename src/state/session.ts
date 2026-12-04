@@ -25,6 +25,7 @@ import { LearningStore } from './storage.js';
 
 /** Owns one training session. No DOM access: transitions can be tested independently. */
 export class TrainingSession {
+  readonly expandedSections = new Set<string>();
   researchTree = ResearchTree.fromGame(new Chess());
   deletedVariation: ResearchTreeData | null = null;
   researchName = '未命名研究';
