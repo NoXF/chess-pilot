@@ -27,7 +27,10 @@ session.start();
 session.restoreResearch();
 
 const analysis = new AnalysisCoordinator(
-  () => new StockfishClient(new Worker('/engine/stockfish-19-lite-single.js')),
+  () =>
+    new StockfishClient(
+      new Worker(new URL('engine/stockfish-19-lite-single.js', document.baseURI)),
+    ),
 );
 window.addEventListener('pagehide', () => analysis.dispose());
 

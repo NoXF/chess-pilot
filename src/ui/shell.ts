@@ -6,7 +6,7 @@ export function renderApp(session: TrainingSession): string {
   const { page, stats } = session;
   return /* HTML */ `
     <aside class="sidebar">
-      <a class="brand" href="/">
+      <a class="brand" href="./">
         ♞
         <span>
           chess

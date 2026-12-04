@@ -102,3 +102,9 @@ Stockfish 19 Lite 单线程 WASM 随项目提供，在 Web Worker 中本地运�
 Stockfish.js 19.0.1 使用 GPLv3；未经修改的引擎资源、许可与精确版本源码链接见 `public/engine/`。发布构建时应一并保留这些许可和源码信息。
 
 变化支持删除：分支旁的“删除变化”会移除该步及全部后续，也可选中走法后点击“删除当前走法及后续”。其他分支保留；若当前回放节点被删除，会回到分支起点。继续走棋、切换研究或刷新前可“撤销删除”。命名存档是独立副本，不受当前研究删除操作影响。
+
+## 在线使用与 GitHub Pages
+
+在线地址：https://noxf.github.io/chess-pilot/ 。`main` 的更新会通过 `.github/workflows/pages.yml` 运行测试、构建并部署；GitHub 仓库 Settings → Pages 的 Source 需设为 GitHub Actions。
+
+训练与研究使用浏览器 `localStorage`，没有登录账号或服务端数据库。不同设备、浏览器或浏览器配置文件的数据相互独立；共用同一浏览器配置文件的人会共用数据。数据不会自动跨设备同步，也不会上传到 GitHub 仓库。清理站点数据会删除本地记录，无痕窗口关闭后通常不会保留。localhost 和线上域名的数据不互通；本地研究可先导出 PGN/FEN 备份，线上当前支持 FEN 导入（不会迁移完整训练进度）。

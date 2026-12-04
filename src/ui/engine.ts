@@ -82,9 +82,9 @@ export function renderEngine(session: TrainingSession): string {
           损失达到 0.50 / 1.00 / 2.00 兵，分别标记不精确 / 失误 /
           严重失误。这是本应用的启发式阈值，搜索深度不同可能造成波动。将杀局面单独判断。
         </p>
-        <a href="/engine/COPYING.txt" target="_blank" rel="noreferrer">GPL-3.0 许可</a>
+        <a href="./engine/COPYING.txt" target="_blank" rel="noreferrer">GPL-3.0 许可</a>
         ·
-        <a href="/engine/SOURCE.txt" target="_blank" rel="noreferrer">
+        <a href="./engine/SOURCE.txt" target="_blank" rel="noreferrer">
           对应源码与构建说明
         </a>
       </details>
