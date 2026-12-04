@@ -16,7 +16,9 @@ export class AnalysisCoordinator {
     this.revision = session.analysisRevision;
     const generation = ++this.generation;
     this.client?.dispose();
-    session.analysis = { status: 'loading' };
+    this.client = null;
+    session.analysis = { status: session.engineEnabled ? 'loading' : 'disabled' };
+    if (!session.engineEnabled) return;
     if (session.editor) return;
     const fen = session.game.fen();
     const attempt = session.lastAttempt;

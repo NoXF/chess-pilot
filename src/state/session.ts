@@ -1,3 +1,4 @@
+import { Preferences } from './preferences.js';
 import { ResearchTree, type ResearchTreeData } from './research-tree.js';
 import {
   ResearchStore,
@@ -52,7 +53,18 @@ export class TrainingSession {
   constructor(
     readonly store: LearningStore,
     readonly researchStore = new ResearchStore(),
+    readonly preferences = new Preferences(),
   ) {}
+
+  get engineEnabled(): boolean {
+    return this.preferences.engineEnabled;
+  }
+
+  toggleEngine(): void {
+    this.preferences.setEngineEnabled(!this.engineEnabled);
+    this.analysisRevision++;
+    this.analysis = { status: this.engineEnabled ? 'loading' : 'disabled' };
+  }
 
   get stats() {
     return this.store.stats;

@@ -1165,3 +1165,27 @@ button:disabled {
   font-size: 13px;
   padding: 0 6px;
 }
+
+.engine-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.engine-heading h3 {
+  margin: 0;
+  display: block;
+}
+.engine-heading h3 small {
+  display: block;
+  margin-top: 4px;
+}
+.engine-heading button {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.engine-heading button[aria-checked='true'] {
+  border-color: #71927e;
+  color: #315f48;
+}

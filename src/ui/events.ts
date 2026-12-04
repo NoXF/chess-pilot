@@ -151,6 +151,9 @@ export function bindEvents(
             root.querySelector<HTMLTextAreaElement>('#fen-input')?.value ?? '',
           );
           break;
+        case 'toggle-engine':
+          session.toggleEngine();
+          break;
         case 'retry-engine':
           session.analysisRevision++;
           break;

@@ -10,6 +10,10 @@ function recommendation(position: PositionAnalysis): string {
 }
 
 export function renderEngine(session: TrainingSession): string {
+  const header = `<div class="engine-heading"><h3>Stockfish 19 <small>本地 · Lite</small></h3>
+    <button id="toggle-engine" role="switch" aria-label="Stockfish 分析" aria-checked="${session.engineEnabled}">${session.engineEnabled ? '关闭分析' : '开启分析'}</button></div>`;
+  if (!session.engineEnabled || session.analysis.status === 'disabled')
+    return `<section class="engine-panel" aria-label="Stockfish 分析">${header}<p class="engine-note">分析已关闭，评分与推荐已隐藏，后台计算已停止。</p></section>`;
   const analysis = session.analysis;
   const hideHints =
     !session.freeMode && session.mode === 'test' && !session.hint && !session.done;
@@ -67,11 +71,7 @@ export function renderEngine(session: TrainingSession): string {
   }
   return /* HTML */ `
     <section class="engine-panel" aria-label="Stockfish 分析" aria-live="polite">
-      <h3>
-        Stockfish 19
-        <small>本地 · Lite</small>
-      </h3>
-      ${content}
+      ${header} ${content}
       <p class="engine-note">
         正分对白方有利，负分对黑方有利；M 表示强制将杀。每局面搜索约 0.7
         秒，评价为有限深度估计。

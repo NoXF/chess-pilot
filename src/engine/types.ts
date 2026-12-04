@@ -36,7 +36,7 @@ export interface MoveAnalysis {
 }
 
 export interface AnalysisState {
-  status: 'loading' | 'ready' | 'error';
+  status: 'loading' | 'ready' | 'error' | 'disabled';
   current?: PositionAnalysis;
   move?: MoveAnalysis;
   error?: string;

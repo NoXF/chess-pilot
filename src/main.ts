@@ -1,3 +1,4 @@
+import { Preferences } from './state/preferences.js';
 import { ResearchStore } from './state/research-storage.js';
 import { renderEngine } from './ui/engine.js';
 import { StockfishClient } from './engine/client.js';
@@ -22,6 +23,7 @@ try {
 const session = new TrainingSession(
   new LearningStore(storage),
   new ResearchStore(storage),
+  new Preferences(storage),
 );
 session.start();
 session.restoreResearch();
