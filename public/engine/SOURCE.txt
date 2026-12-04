@@ -1,0 +1,14 @@
+Stockfish.js 19.0.1 — unmodified lite single-threaded build
+Copyright Stockfish authors and Nathan Rugg; GPL v3 (see COPYING.txt).
+
+Exact binary distribution:
+https://registry.npmjs.org/stockfish/-/stockfish-19.0.1.tgz
+Files: package/bin/stockfish-19-lite-single.js and .wasm
+
+Corresponding source, neural-network build inputs and build instructions:
+https://github.com/nmrugg/stockfish.js/tree/v19.0.1
+https://github.com/nmrugg/stockfish.js/releases
+Build flavor: --single-threaded --lite
+
+No changes have been made to the engine JS or WASM files.
+The app communicates with the engine through UCI messages in a Web Worker.
